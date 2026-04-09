@@ -1,0 +1,82 @@
+══════════════════════════════════════════════════════
+  PPTMaker v2 Harness — Claude Code 실행 가이드
+  방식: 참조 PPT 템플릿 기반 자동 생성
+  폰트: Times New Roman (영문) + 맑은 고딕 (한국어)
+══════════════════════════════════════════════════════
+
+▶ 대상 논문 PDF (변경 가능)
+──────────────────────────────────────────────────────
+PDF="No Need For Real Anomaly_ MLLM Empowered Zero-Shot Video Anomaly Detection.pdf"
+PREFIX="lavida"
+
+※ 다른 논문으로 변경 시 위 두 값만 교체
+  예) PDF="LISA_ Reasoning Segmentation via Large Language Model.pdf"
+      PREFIX="lisa"
+
+
+▶ Claude Code 실행 (토큰 최소화)
+──────────────────────────────────────────────────────
+# 1. figure 추출 (최초 1회, PDF 지정)
+python3 extract_assets.py --pdf "$PDF"
+
+# 2. PPT 생성 (매 실행시 새 버전 자동 생성)
+python3 build_deck.py --spec deck_spec.yaml --fig-dir temp/figures --prefix $PREFIX
+
+# 3. 품질 검증 (가장 최신 버전 자동 탐지)
+python3 quality_gate.py --prefix $PREFIX
+
+# 끝. outputs/${PREFIX}_v*.pptx 확인
+
+
+▶ Cursor 실행 (자동 루프)
+──────────────────────────────────────────────────────
+python3 run_pipeline.py --pdf "$PDF" --prefix $PREFIX --quality-loops 10
+
+
+▶ 검증 실패 시
+──────────────────────────────────────────────────────
+quality_gate.py가 FAIL이면:
+- 오류 메시지를 확인하고 deck_spec.yaml 수정
+- build_deck.py 재실행 (새 버전 자동 생성)
+- quality_gate.py 재검증
+(최대 3회 이내 해결)
+
+
+▶ 출력 파일 규칙
+──────────────────────────────────────────────────────
+- 매 실행: outputs/<prefix>_v1.pptx, _v2.pptx ...
+- 기존 파일 보존, 새 버전만 추가
+- 이전 결과를 절대 덮어쓰지 않음
+
+
+▶ 폰트 규칙
+──────────────────────────────────────────────────────
+영문: Times New Roman / 한국어: 맑은 고딕
+표지 제목: 40pt
+본문 제목: 32pt
+level 0: 20pt / level 1: 16pt / level 2+: 14pt
+Q&A·감사합니다: 40pt 중앙배치
+
+
+▶ 새 논문 적용 절차
+──────────────────────────────────────────────────────
+1. 논문 PDF를 프로젝트 루트에 배치
+2. 위 "대상 논문 PDF" 섹션의 PDF, PREFIX 값 변경
+3. deck_spec.yaml의 meta + slides 내용을 새 논문에 맞게 수정
+4. temp/figures/ 초기화 후 extract_assets.py 재실행
+5. build_deck.py → quality_gate.py 실행
+
+
+▶ 참조 PPT 디자인 변경 시
+──────────────────────────────────────────────────────
+python3 make_template.py "ref/새참조.pptx"
+
+
+▶ 핵심 파일
+──────────────────────────────────────────────────────
+template.pptx       참조 PPT 디자인 (수정 금지)
+deck_spec.yaml      슬라이드 내용 (수정 대상)
+build_deck.py       생성기 (폰트 규칙 내장)
+quality_gate.py     검증기
+extract_assets.py   PDF → figure 추출 (--pdf 지원)
+══════════════════════════════════════════════════════

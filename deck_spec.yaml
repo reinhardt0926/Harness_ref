@@ -1,0 +1,350 @@
+# Deck Specification — 참조 PPT 포맷 기반
+# 폰트: Times New Roman (영문) + 맑은 고딕 (한국어)
+# 크기: 표지 제목 40pt / 본문 제목 32pt / level0=20 / level1=16 / level2+=14
+# 레이아웃: template.pptx의 Master 레이아웃 사용
+
+meta:
+  title: "No Need For Real Anomaly: MLLM Empowered Zero-Shot Video Anomaly Detection"
+  subtitle: "2025 하계 세미나"
+  date: "25.07.XX"
+  presenter: "발표자"
+  university: "Sogang University"
+  lab: "Vision & Display Systems Lab, Dept. of Electronic Engineering"
+  citation: "Dai, Z., Li, K., Liu, J., Yang, J., & Qiao, Y. No Need For Real Anomaly: MLLM Empowered Zero-Shot Video Anomaly Detection."
+  short_ref: "LAVIDA"
+
+template: "template.pptx"
+
+slides:
+
+  # ─── 1. 표지 ─────────────────────────────────
+  - layout: "Title Slide"
+    title_size: 40
+    placeholders:
+      0: "No Need For Real Anomaly:\nMLLM Empowered Zero-Shot\nVideo Anomaly Detection"
+      10: ""
+      12: "발표자"
+      13: "Sogang University\nVision & Display Systems Lab, Dept. of Electronic Engineering"
+
+  # ─── 2. Outline ──────────────────────────────
+  - layout: "Title and Content"
+    title: "Outline"
+    citation: ""
+    body:
+      - level: 0
+        text: "Background"
+      - level: 1
+        text: "Video Anomaly Detection (VAD)의 한계와 과제"
+      - level: 0
+        text: "Paper"
+      - level: 1
+        text: "LAVIDA: LLM-Assisted VIdeo Anomaly Detection Approach"
+      - level: 0
+        text: "Method"
+      - level: 1
+        text: "Anomaly Exposure Sampler / Token Compression / Multi-Scale Semantic Projector"
+      - level: 0
+        text: "Experiments"
+      - level: 1
+        text: "Frame-level / Pixel-level 성능 및 Ablation"
+
+  # ─── 3. Background ──────────────────────────
+  - layout: "Title and Content"
+    title: "Background"
+    citation: ""
+    body:
+      - level: 0
+        text: "Video Anomaly Detection (VAD)"
+      - level: 1
+        text: "영상에서 비정상적인 사건(폭발, 싸움, 침입 등)을 자동으로 탐지하는 과제"
+      - level: 2
+        text: "감시 카메라, 보안 시스템, 자율주행 등 다양한 실세계 응용"
+      - level: 1
+        text: "기존 접근의 한계"
+      - level: 2
+        text: "Unsupervised: 정상 패턴만 학습 → 미지의 이상 유형에 취약"
+      - level: 2
+        text: "Weakly-Supervised: 시나리오별 이상 데이터 수집 필수 → 확장성 부재"
+      - level: 2
+        text: "Open-Vocabulary: 단일 시나리오 학습 → 미지 시나리오 일반화 실패"
+      - level: 0
+        text: "핵심 문제 3가지"
+      - level: 1
+        text: "① 이상 데이터셋의 다양성 부족 (제한된 시나리오 · 이상 유형)"
+      - level: 1
+        text: "② 문맥 의존적 이상 의미의 불충분한 이해"
+      - level: 1
+        text: "③ 이상의 시공간적 희소성 → 탐지 모델 학습 어려움"
+
+  # ─── 4. Problem Statements + Key Contributions
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Problem Statements"
+      - level: 1
+        text: "1. 실제 VAD 데이터 없이 오픈-월드 이상 탐지가 가능한가?"
+      - level: 2
+        text: "기존 방법: 시나리오별 이상 데이터 필수 → 새 시나리오 적용 불가"
+      - level: 1
+        text: "2. MLLM의 의미 이해를 픽셀 수준의 이상 탐지로 어떻게 연결할 것인가?"
+      - level: 2
+        text: "기존 MLLM 기반: 텍스트 출력 기반 이상 점수 → 실용성 제한"
+      - level: 0
+        text: "Key Contributions"
+      - level: 1
+        text: "1. Anomaly Exposure Sampler — 의미 분할 데이터셋을 가상 이상 데이터로 변환"
+      - level: 2
+        text: "실제 VAD 데이터 없이 다양한 이상 유형을 학습 가능"
+      - level: 1
+        text: "2. Token Compression — Reverse Attention으로 배경 토큰 압축"
+      - level: 2
+        text: "GPU 메모리 54.1% 절감, 이상 영역 집중적 주의"
+      - level: 1
+        text: "3. Multi-Scale Semantic Projector + Multi-Level Mask Decoder"
+      - level: 2
+        text: "MLLM 의미 특징 → 프레임/픽셀 수준 이상 점수 동시 출력"
+      - level: 1
+        text: "4. XD-Violence 90.62% AP — 기존 최고(Holmes-VAU 88.96%) 대비 +1.66p 향상"
+
+  # ─── 5. Method: LAVIDA Framework Overview ────
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Method — LAVIDA Framework (5대 구성요소)"
+      - level: 1
+        text: "① MLLM (with LoRA) — <SEG> 토큰으로 이상 의미 특징 추출"
+      - level: 1
+        text: "② CLIP Text Encoder — 이상 카테고리 텍스트 특징 추출"
+      - level: 1
+        text: "③ Vision Backbone — 멀티스케일 시각 특징 추출 + Token Compression"
+      - level: 1
+        text: "④ Multi-Scale Semantic Projector — 의미·시각·텍스트 특징 융합"
+      - level: 1
+        text: "⑤ SAM2 Multi-Level Mask Decoder — 프레임·픽셀 수준 이상 점수 출력"
+      - level: 2
+        text: "학습 데이터: 의미 분할 데이터셋만 사용 (VAD 데이터 0)"
+    images:
+      - path: "crop_fig3_pipeline.png"
+        left: 0.3
+        top: 4.3
+        width: 9.4
+        height: 2.2
+        caption: "< Fig 2. LAVIDA 전체 프레임워크 — MLLM + SAM2를 결합한 Zero-Shot VAD >"
+
+  # ─── 6. Method: Anomaly Exposure Sampler ─────
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Method — Anomaly Exposure Sampler"
+      - level: 1
+        text: "핵심 아이디어: 의미 분할 데이터셋 → 가상 이상 데이터로 2단계 변환"
+      - level: 1
+        text: "Step 1: 이상 카테고리 구성"
+      - level: 2
+        text: "각 샘플의 실제 카테고리 + 다른 샘플에서 무관 카테고리 KE개 추가"
+      - level: 2
+        text: "모델이 진짜 이상 카테고리를 무관 카테고리 중에서 구별하도록 학습"
+      - level: 1
+        text: "Step 2: 프레임 레벨 레이블 생성"
+      - level: 2
+        text: "픽셀 레벨 GT → 이상 카테고리 존재 여부로 프레임 레벨 레이블 변환"
+      - level: 1
+        text: "효과"
+      - level: 2
+        text: "다양한 의미 카테고리(앵무새, 코끼리, 댄싱 등)를 이상으로 취급 → 오픈-월드 일반화"
+      - level: 2
+        text: "max(KE)=30일 때 최적 성능 (ShanghaiTech 85.02%, UCF-Crime 82.06%)"
+    images:
+      - path: "crop_fig4_training.png"
+        left: 0.3
+        top: 5.0
+        width: 9.4
+        height: 1.8
+        caption: "< Fig 3. Anomaly Exposure Sampler 동작 원리 >"
+
+  # ─── 7. Method: Token Compression + Semantics ─
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Method — Token Compression"
+      - level: 1
+        text: "문제: 고해상도 비디오 시각 토큰 → 계산 비용 과다"
+      - level: 1
+        text: "Reverse Attention 기반 배경 토큰 압축"
+      - level: 2
+        text: "배경 토큰: 주변 토큰과 로컬 밀도 기반 군집화 → 집계"
+      - level: 2
+        text: "이상 영역 토큰: Reverse Attention 가중치 집중 → 보존"
+      - level: 2
+        text: "압축비 0.2: GPU 메모리 54.1% 절감, 평균 성능 손실 0.47% 미만"
+      - level: 0
+        text: "Method — Anomaly Semantics Extraction"
+      - level: 1
+        text: "LISA와 동일하게 MLLM 어휘에 <SEG> 토큰 추가"
+      - level: 2
+        text: "프롬프트: \"Find the anomaly... Anomaly types may contain {ci}. → Sure, it is <SEG>.\""
+      - level: 2
+        text: "<SEG> 마지막 레이어 임베딩 → 이상 의미 특징 fsem 추출"
+      - level: 2
+        text: "시나리오를 넘나드는 강건한 의미 이해 가능"
+
+  # ─── 8. Method: MSP + Multi-Level Decoder ─────
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Method — Multi-Scale Semantic Projector (MSP)"
+      - level: 1
+        text: "MLLM의 비디오 수준 의미 특징 → 프레임별 세밀한 표현으로 투영"
+      - level: 2
+        text: "학습 가능 쿼리 벡터 + Cross-Attention으로 다중 스케일 의미 특징 융합"
+      - level: 2
+        text: "쿼리 수 48개가 최적 (ShanghaiTech 80.64%, XD-Violence 90.30%)"
+      - level: 1
+        text: "비교: MLP/Q-Former 대비 제안 MSP 우세"
+      - level: 2
+        text: "ShanghaiTech: MLP 81.99% / Q-Former 82.63% → MSP 85.28%"
+      - level: 0
+        text: "Method — Multi-Level Mask Decoder (SAM2 기반)"
+      - level: 1
+        text: "SAM2 마스크 디코더를 프레임·픽셀 이중 수준으로 확장"
+      - level: 2
+        text: "프레임 레벨 이상 점수 + 픽셀 레벨 이상 마스크 동시 출력"
+      - level: 2
+        text: "손실: Lseg (SAM2 학습 손실) + Lframe + Lpixel 결합"
+
+  # ─── 9. Experiments: Frame-Level Results ───────
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Experiments — Frame-Level Zero-Shot Performance"
+      - level: 1
+        text: "4개 벤치마크 (UBnormal / ShanghaiTech / UCF-Crime / XD-Violence)"
+    tables:
+      - headers: ["Method", "Training", "UBnormal AUC", "ShanghaiTech AUC", "UCF-Crime AUC", "XD-Violence AP"]
+        rows:
+          - ["MULDE", "Unsupervised", "72.8", "81.3", "78.5", "-"]
+          - ["AnomalyRuler", "Few-Shot", "71.9", "85.2", "-", "-"]
+          - ["LAVAD", "Zero-Shot", "-", "-", "80.82", "62.01"]
+          - ["AnyAnomaly", "Zero-Shot", "74.5", "79.7", "80.7", "-"]
+          - ["EventVAD", "Zero-Shot", "-", "-", "82.03", "64.04"]
+          - ["Ours (LAVIDA)", "Zero-Shot", "76.45", "85.28", "82.18", "90.62"]
+
+  # ─── 10. Experiments: Pixel-Level + Qualitative ─
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Experiments — Pixel-Level & Qualitative Results"
+      - level: 1
+        text: "UCSD Ped2 픽셀 수준 이상 탐지 (AUC %)"
+      - level: 2
+        text: "DRAEM (Supervised): 69.58% / TAO (Finetune): 75.11%"
+      - level: 2
+        text: "LAVIDA (Zero-Shot): 87.68% — 지도학습 기반 방법 모두 초과"
+      - level: 1
+        text: "정성적 결과"
+      - level: 2
+        text: "Running / Explosion / Vandalism / Fighting 등 다양한 이상 정확 탐지"
+      - level: 2
+        text: "프레임 이상 점수(핑크 구간)와 픽셀 마스크(초록) 일치"
+    images:
+      - path: "crop_fig5_qualitative.png"
+        left: 0.3
+        top: 4.0
+        width: 9.4
+        height: 2.7
+        caption: "< Fig 4. 다양한 이상 유형의 프레임·픽셀 수준 탐지 결과 >"
+
+  # ─── 11. Experiments: Ablation ──────────────────
+  - layout: "Title and Content"
+    title: "{short_ref}"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "Experiments — Ablation Studies"
+      - level: 1
+        text: "Anomaly Exposure Sampler — 이상 카테고리 수 max(KE)"
+      - level: 2
+        text: "max(KE)=10: ShanghaiTech 73.34%, XD-Violence 55.44% (저조)"
+      - level: 2
+        text: "max(KE)=30: ShanghaiTech 85.02%, XD-Violence 90.30% (최적)"
+      - level: 2
+        text: "max(KE)=40: 성능 하락 — 과도한 무관 카테고리가 혼란 유발"
+      - level: 1
+        text: "Token Compression 압축비"
+      - level: 2
+        text: "압축비 > 0.1: 성능 안정 유지, GPU 메모리 선형 감소"
+      - level: 2
+        text: "압축비 0.2: 메모리 54.1% 절감 + 고해상도 데이터셋 소폭 향상"
+      - level: 2
+        text: "압축비 < 0.1: 정보 손실로 급격한 성능 저하"
+      - level: 1
+        text: "Multi-Scale Semantic Projector"
+      - level: 2
+        text: "제안 MSP: MLP/Q-Former 대비 일관적으로 우세 (모든 데이터셋)"
+    images:
+      - path: "crop_fig1_examples.png"
+        left: 0.3
+        top: 5.5
+        width: 9.4
+        height: 1.2
+        caption: "< Fig 7. 압축비에 따른 성능 및 GPU 메모리 변화 >"
+
+  # ─── 12. Conclusion ─────────────────────────────
+  - layout: "Title and Content"
+    title: "Conclusion"
+    citation: "{citation}"
+    body:
+      - level: 0
+        text: "{short_ref}"
+      - level: 1
+        text: "Key Contributions"
+      - level: 2
+        text: "1. 실제 VAD 데이터 없는 Zero-Shot VAD — Anomaly Exposure Sampler로 가상 이상 데이터 생성"
+      - level: 2
+        text: "2. Token Compression — Reverse Attention으로 이상 영역 집중, 계산 비용 절감"
+      - level: 2
+        text: "3. Multi-Scale Semantic Projector — MLLM 의미 특징을 프레임/픽셀 수준으로 투영"
+      - level: 2
+        text: "4. XD-Violence 90.62% AP — 모든 Zero-Shot 방법 중 최고 성능"
+      - level: 1
+        text: "Limitations"
+      - level: 2
+        text: "1. Anomaly Exposure 데이터 구성에 하이퍼파라미터(KE) 민감"
+      - level: 2
+        text: "2. 극도의 저해상도(UCF-Crime) 에서 token compression 시 성능 손실 발생"
+      - level: 2
+        text: "3. MLLM 추론 비용 → 실시간 배포 시 지연 최적화 필요"
+      - level: 1
+        text: "Future Works"
+      - level: 2
+        text: "1. 경량화 MLLM 적용 및 엣지 디바이스 배포"
+      - level: 2
+        text: "2. 멀티모달 이상 유형 (오디오+비디오) 통합 탐지"
+
+  # ─── 13. Q&A ──────────────────────────────────
+  - layout: "Title and Content"
+    title: ""
+    citation: ""
+    center_text: "Q&A"
+    center_size: 40
+
+  # ─── 14. 감사합니다 ─────────────────────────────
+  - layout: "Title and Content"
+    title: ""
+    citation: ""
+    center_text: "감사합니다"
+    center_size: 40

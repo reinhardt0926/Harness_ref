@@ -1,0 +1,25 @@
+# OS / Editor
+.DS_Store
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pycache/
+
+# Generated artifacts
+temp/
+outputs/
+
+# Reference/source assets (do not publish by default)
+ref/
+*.pdf
+
+# PowerPoint lock files
+~$*.pptx
+
+# Keep required template and specs tracked
+!template.pptx
+!deck_spec.yaml
+!run.txt
+!README.md

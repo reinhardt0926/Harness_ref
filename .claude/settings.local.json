@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(ls outputs/slideument_v*.pptx)",
+      "Bash(ls temp/*.png)",
+      "Bash(ls temp/figures/*.png)"
+    ]
+  }
+}
